@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="NARAWORKS — Penyedia Jasa Digital. Aplikasi kasir dan stok toko yang dibuat mengikuti alur usaha Anda. Konsultasi lewat WhatsApp." />
+<link rel="icon" href="data:," />
+<title>NARAWORKS — Penyedia Jasa Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fff6e8; --cream-2:#ffefd6; --paper:#fffdf8;
+    --ink:#12312c; --ink-soft:#40554f;
+    --teal:#0e7c6b; --teal-deep:#0a5c4f; --teal-soft:#dff2ec;
+    --orange:#f26b1d; --orange-deep:#d8550d; --orange-soft:#ffe7d6;
+    --line:#ead9bd; --radius:20px;
+    --shadow:0 18px 40px rgba(18,49,44,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    font-size:16.5px; line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;line-height:1.12;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:50px;padding:12px 22px;border-radius:999px;border:2px solid transparent;
+    font:inherit;font-weight:800;font-size:15.5px;text-decoration:none;cursor:pointer;
+    transition:transform .15s ease,background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-wa{background:#1faa59;color:#fff}
+  .btn-wa:hover{background:#178a49}
+  .btn-orange{background:var(--orange);color:#fff}
+  .btn-orange:hover{background:var(--orange-deep)}
+  .btn-ghost{background:transparent;border-color:var(--ink);color:var(--ink)}
+  .btn-ghost:hover{background:var(--cream-2)}
+  .btn svg{width:20px;height:20px;flex:none}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(255,246,232,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:18px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:44px}
+  .brand-mark{
+    width:42px;height:42px;border-radius:12px;flex:none;
+    background:var(--teal);color:#fff;display:grid;place-items:center;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;
+    box-shadow:inset 0 -4px 0 rgba(0,0,0,.15);
+  }
+  .brand-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;letter-spacing:.4px;line-height:1.1}
+  .brand-sub{font-size:12px;font-weight:700;color:var(--teal-deep);letter-spacing:.6px;text-transform:uppercase}
+  .nav-links{display:flex;gap:4px;margin-left:auto}
+  .nav-links a{
+    text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink-soft);
+    padding:10px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{background:var(--cream-2);color:var(--ink)}
+  .nav .btn{min-height:44px;padding:9px 18px;font-size:14.5px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 64px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;background:var(--orange-soft);
+    color:var(--orange-deep);font-weight:800;font-size:13.5px;
+    padding:7px 14px;border-radius:999px;margin-bottom:20px;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+  .hero h1{font-size:clamp(34px,5.2vw,54px);font-weight:800;letter-spacing:-.5px}
+  .hero h1 .hl{color:var(--teal);position:relative;white-space:nowrap}
+  .hero h1 .hl::after{
+    content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;
+    background:var(--orange-soft);z-index:-1;border-radius:4px;
+  }
+  .hero .lead{font-size:18px;color:var(--ink-soft);margin:20px 0 28px;max-width:34em}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:14.5px;font-weight:700;color:var(--ink-soft)}
+  .hero-points span{display:inline-flex;align-items:center;gap:7px}
+  .tick{color:var(--teal);font-weight:800}
+
+  /* phone mockup */
+  .stage{position:relative;display:flex;justify-content:center}
+  .stage::before{
+    content:"";position:absolute;width:420px;height:420px;max-width:90vw;aspect-ratio:1;
+    background:var(--teal-soft);border-radius:50%;top:50%;left:50%;
+    transform:translate(-50%,-50%);
+  }
+  .phone{
+    position:relative;width:300px;max-width:82vw;background:var(--paper);
+    border:3px solid var(--ink);border-radius:38px;padding:18px 16px 20px;
+    box-shadow:var(--shadow);
+  }
+  .phone::before{
+    content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);
+    width:88px;height:6px;border-radius:99px;background:var(--line);
+  }
+  .ph-head{margin-top:14px;display:flex;justify-content:space-between;align-items:flex-start}
+  .ph-store{font-weight:800;font-size:15px}
+  .ph-sub{font-size:12px;color:var(--ink-soft)}
+  .ph-role{background:var(--teal-soft);color:var(--teal-deep);font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px}
+  .ph-sales{
+    margin-top:14px;background:var(--teal);color:#fff;border-radius:16px;padding:14px 16px;
+  }
+  .ph-sales small{font-size:12px;opacity:.85;font-weight:600}
+  .ph-sales .amt{font-family:"Bricolage Grotesque",sans-serif;font-size:26px;font-weight:800;line-height:1.15}
+  .ph-sales .row{display:flex;justify-content:space-between;font-size:12.5px;margin-top:6px;opacity:.92}
+  .ph-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;text-align:center}
+  .ph-menu div{font-size:11px;font-weight:700;color:var(--ink-soft)}
+  .ph-menu .ic{
+    width:46px;height:46px;margin:0 auto 4px;border-radius:14px;display:grid;place-items:center;
+    background:var(--cream-2);font-size:20px;
+  }
+  .ph-alert{
+    margin-top:14px;border:1.5px solid #f3c48f;background:#fff4e2;border-radius:14px;
+    padding:11px 13px;font-size:13px;
+  }
+  .ph-alert b{color:var(--orange-deep)}
+  .ph-alert .item{display:flex;justify-content:space-between;margin-top:5px;font-weight:600}
+  .ph-alert .item span:last-child{color:var(--orange-deep);font-weight:800}
+  .float-card{
+    position:absolute;z-index:3;background:var(--paper);border:1.5px solid var(--line);
+    border-radius:16px;padding:11px 15px;box-shadow:var(--shadow);
+    font-size:13.5px;font-weight:700;line-height:1.35;max-width:190px;
+  }
+  .float-card small{display:block;font-weight:600;color:var(--ink-soft);font-size:12px}
+  .fc-1{top:6%;left:-4%}
+  .fc-2{bottom:4%;right:-4%}
+  .fc-1 b{color:var(--teal-deep)} .fc-2 b{color:var(--orange-deep)}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  .sec-head{max-width:640px;margin-bottom:38px}
+  .sec-head h2{font-size:clamp(27px,3.6vw,38px);font-weight:800;letter-spacing:-.4px}
+  .sec-head p{color:var(--ink-soft);margin-top:12px;font-size:17px}
+  .alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{
+    background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:24px 22px;
+  }
+  .alt .feat{background:var(--cream)}
+  .feat .ic{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    background:var(--teal-soft);margin-bottom:15px;
+  }
+  .feat .ic svg{width:25px;height:25px;stroke:var(--teal-deep)}
+  .feat:nth-child(even) .ic{background:var(--orange-soft)}
+  .feat:nth-child(even) .ic svg{stroke:var(--orange-deep)}
+  .feat h3{font-size:18.5px;font-weight:700;margin-bottom:8px}
+  .feat p{color:var(--ink-soft);font-size:15px}
+
+  /* included */
+  .incl-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+  .incl-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .incl-list li{
+    display:flex;gap:13px;padding:13px 4px;border-bottom:1px dashed var(--line);
+    font-size:16px;
+  }
+  .incl-list li:last-child{border-bottom:none}
+  .incl-list .tick{
+    flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);
+    color:#fff;display:grid;place-items:center;font-size:14px;margin-top:1px;
+  }
+  .incl-list b{display:block}
+  .incl-list span{color:var(--ink-soft);font-size:14.5px}
+  .note-card{
+    background:var(--ink);color:#eaf4f0;border-radius:var(--radius);padding:28px 26px;
+  }
+  .note-card h3{font-size:20px;margin-bottom:14px;color:#fff}
+  .note-card ul{margin:0;padding-left:19px;display:grid;gap:9px;font-size:15px}
+  .note-card .price-note{
+    margin-top:18px;background:rgba(255,255,255,.09);border-radius:14px;padding:14px 16px;font-size:14.5px;
+  }
+  .note-card .price-note b{color:#ffb27a}
+
+  /* pricing */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .plan{
+    background:var(--paper);border:2px solid var(--line);border-radius:24px;
+    padding:28px 24px;display:flex;flex-direction:column;position:relative;
+  }
+  .plan.hot{border-color:var(--teal);box-shadow:var(--shadow)}
+  .plan .tag{
+    position:absolute;top:-14px;left:24px;background:var(--orange);color:#fff;
+    font-size:12.5px;font-weight:800;padding:5px 13px;border-radius:999px;letter-spacing:.4px;
+  }
+  .plan h3{font-size:21px;font-weight:800}
+  .plan .for{color:var(--ink-soft);font-size:14px;margin:5px 0 18px;min-height:2.6em}
+  .plan .was{font-size:14px;color:var(--ink-soft)}
+  .plan .was s{font-weight:700}
+  .plan .now{font-family:"Bricolage Grotesque",sans-serif;font-size:34px;font-weight:800;line-height:1.1;color:var(--teal-deep)}
+  .plan .now small{font-size:15px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;color:var(--ink-soft)}
+  .plan ul{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:10px;font-size:14.5px;flex:1}
+  .plan li{display:flex;gap:9px}
+  .plan li .tick{flex:none}
+  .plan .btn{width:100%}
+  .price-foot{
+    margin-top:26px;background:var(--orange-soft);border-radius:16px;
+    padding:17px 20px;font-size:15px;display:flex;gap:12px;align-items:flex-start;
+  }
+  .price-foot b{color:var(--orange-deep)}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{padding:4px 2px}
+  .step .num{
+    font-family:"Bricolage Grotesque",sans-serif;font-size:15px;font-weight:800;
+    width:38px;height:38px;border-radius:50%;border:2px solid var(--teal);color:var(--teal-deep);
+    display:grid;place-items:center;margin-bottom:14px;background:var(--paper);
+  }
+  .step h3{font-size:17.5px;margin-bottom:7px}
+  .step p{color:var(--ink-soft);font-size:14.5px}
+
+  /* other services */
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .svc{
+    border:1.5px solid var(--line);border-radius:18px;padding:20px;background:var(--cream);
+  }
+  .svc h3{font-size:16.5px;margin-bottom:6px}
+  .svc p{font-size:14px;color:var(--ink-soft)}
+  .svc-cta{margin-top:22px;font-size:15px;color:var(--ink-soft)}
+  .svc-cta a{font-weight:800;color:var(--teal-deep);padding:6px 2px;display:inline-block}
+
+  /* form */
+  .form-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+  form{display:grid;gap:16px}
+  .field label{display:block;font-weight:800;font-size:14.5px;margin-bottom:7px}
+  .field label .req{color:var(--orange-deep)}
+  .field input,.field select,.field textarea{
+    width:100%;font:inherit;font-size:16px;color:var(--ink);
+    background:var(--paper);border:1.5px solid var(--line);border-radius:13px;
+    padding:12px 14px;min-height:50px;
+  }
+  .field textarea{min-height:84px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal);
+  }
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .pkg-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pkg-pick label{
+    border:1.5px solid var(--line);background:var(--paper);border-radius:14px;
+    padding:13px 12px;cursor:pointer;font-size:14px;line-height:1.4;margin:0;
+    display:flex;gap:9px;align-items:flex-start;min-height:52px;
+  }
+  .pkg-pick input{width:19px;height:19px;margin-top:2px;accent-color:var(--teal);flex:none}
+  .pkg-pick label:has(input:checked){border-color:var(--teal);background:var(--teal-soft)}
+  .pkg-pick b{display:block;font-size:15px}
+  .pkg-pick span{color:var(--ink-soft);font-weight:600}
+  .form-err{
+    display:none;background:#fde8e0;border:1.5px solid #f2b79d;color:#8a3410;
+    border-radius:13px;padding:12px 15px;font-size:14.5px;font-weight:600;
+  }
+  .form-err.show{display:block}
+  .preview{
+    position:sticky;top:92px;background:#e7f6ec;border:1.5px solid #bfe3cd;
+    border-radius:var(--radius);padding:22px;
+  }
+  .preview h3{font-size:17px;margin-bottom:6px}
+  .preview>p{font-size:14px;color:var(--ink-soft);margin-bottom:14px}
+  .bubble{
+    background:#fff;border-radius:16px;border-top-left-radius:4px;padding:16px 17px;
+    font-size:14.5px;white-space:pre-wrap;word-break:break-word;box-shadow:0 4px 14px rgba(18,49,44,.08);
+    min-height:150px;
+  }
+  .preview .btn{width:100%;margin-top:16px}
+  .preview .safe{font-size:13px;color:var(--ink-soft);margin-top:12px;text-align:center}
+
+  /* faq */
+  .faq{max-width:760px}
+  details{
+    border:1.5px solid var(--line);border-radius:16px;background:var(--paper);
+    margin-bottom:12px;overflow:hidden;
+  }
+  summary{
+    cursor:pointer;font-weight:800;font-size:16px;padding:17px 20px;min-height:52px;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;list-style:none;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:24px;font-weight:400;color:var(--teal);flex:none;line-height:1}
+  details[open] summary::after{content:"–"}
+  details .ans{padding:0 20px 18px;color:var(--ink-soft);font-size:15.5px}
+
+  /* final cta + footer */
+  .final{
+    background:var(--teal-deep);color:#eaf4f0;border-radius:28px;
+    padding:48px 40px;text-align:center;
+  }
+  .final h2{color:#fff;font-size:clamp(26px,3.6vw,36px);font-weight:800}
+  .final p{margin:14px auto 26px;max-width:36em;color:#cfe6de}
+  footer{padding:36px 0 110px;color:var(--ink-soft);font-size:14px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;align-items:center}
+  footer a{font-weight:700;padding:6px 2px;display:inline-block}
+
+  /* floating wa */
+  .wa-float{
+    position:fixed;right:18px;z-index:50;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:inline-flex;align-items:center;gap:9px;
+    background:#1faa59;color:#fff;text-decoration:none;font-weight:800;font-size:15px;
+    padding:14px 20px;border-radius:999px;box-shadow:0 12px 28px rgba(23,138,73,.4);
+    min-height:54px;
+  }
+  .wa-float svg{width:23px;height:23px}
+  .wa-float:hover{background:#178a49}
+
+  @media (max-width:900px){
+    .hero-grid,.incl-grid,.form-grid{grid-template-columns:1fr}
+    .feat-grid{grid-template-columns:1fr 1fr}
+    .price-grid{grid-template-columns:1fr;max-width:480px}
+    .steps{grid-template-columns:1fr 1fr}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .preview{position:static}
+    .nav-links{display:none}
+    .stage{margin-top:8px}
+    .fc-1{left:0}.fc-2{right:0}
+  }
+  @media (max-width:560px){
+    section{padding:48px 0}
+    .hero{padding:36px 0 48px}
+    .feat-grid,.steps,.svc-grid,.two{grid-template-columns:1fr}
+    .pkg-pick{grid-template-columns:1fr}
+    .brand-sub{font-size:10px;letter-spacing:.4px}
+    .brand-name{font-size:17px}
+    .nav .btn{margin-left:auto}
+    .final{padding:38px 22px}
+    .float-card{max-width:158px;font-size:12.5px;padding:9px 12px}
+    .wa-float span{display:none}
+    .wa-float{padding:15px;border-radius:50%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#atas" aria-label="NARAWORKS — Penyedia Jasa Digital">
+      <span class="brand-mark">N</span>
+      <span>
+        <span class="brand-name">NARAWORKS</span><br>
+        <span class="brand-sub">Penyedia Jasa Digital</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi">
+      <a href="#fitur">Fitur</a>
+      <a href="#paket">Paket &amp; Harga</a>
+      <a href="#layanan">Layanan Lain</a>
+      <a href="#faq">Tanya Jawab</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/13658327991?text=Halo%20NARAWORKS%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20aplikasi%20toko." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      Chat WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="atas">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><span class="dot"></span>Harga perkenalan untuk 3 toko pertama</span>
+        <h1>Aplikasi kasir &amp; stok, dibuat mengikuti <span class="hl">cara toko Anda</span> bekerja.</h1>
+        <p class="lead">Untuk toko kelontong, warung sembako, dan usaha sejenis. Menu dan alurnya bebas Anda request — bukan aplikasi jadi yang memaksa toko Anda menyesuaikan diri.</p>
+        <div class="hero-cta">
+          <a class="btn btn-orange" href="#formulir">Isi Formulir Kebutuhan</a>
+          <a class="btn btn-ghost" href="#paket">Lihat Paket &amp; Harga</a>
+        </div>
+        <div class="hero-points">
+          <span><span class="tick">✓</span> DP 50%, pelunasan setelah siap</span>
+          <span><span class="tick">✓</span> Sinkron antar-HP</span>
+          <span><span class="tick">✓</span> Diajari sampai bisa</span>
+        </div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="float-card fc-1"><b>1 data barang</b><small>sachet, renteng, dus &amp; karung terhubung</small></div>
+        <div class="phone">
+          <div class="ph-head">
+            <div>
+              <div class="ph-store">Toko Berkah</div>
+              <div class="ph-sub">Kasir pagi · Rina</div>
+            </div>
+            <span class="ph-role">OWNER</span>
+          </div>
+          <div class="ph-sales">
+            <small>Penjualan hari ini</small>
+            <div class="amt">Rp1.284.500</div>
+            <div class="row"><span>86 transaksi</span><span>Jasa: Rp145.000</span></div>
+          </div>
+          <div class="ph-menu">
+            <div><div class="ic">🧾</div>Kasir</div>
+            <div><div class="ic">📦</div>Stok</div>
+            <div><div class="ic">🛒</div>Belanja</div>
+            <div><div class="ic">📊</div>Laporan</div>
+          </div>
+          <div class="ph-alert">
+            <b>⚠ Siap-siap belanja</b>
+            <div class="item"><span>Kopi sachet</span><span>sisa 6 renteng</span></div>
+            <div class="item"><span>Gula pasir 1 kg</span><span>sisa 4 pcs</span></div>
+          </div>
+        </div>
+        <div class="float-card fc-2"><b>Wajib belanja</b><small>stok menipis langsung masuk daftar</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FITUR -->
+  <section id="fitur" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Yang biasanya bikin pusing, dibereskan di satu aplikasi</h2>
+        <p>Dirancang dari keseharian toko kelontong: barang dijual eceran sekaligus kemasan besar, ada jasa transfer dan pulsa, dan yang jaga toko berganti-ganti.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 9h-13z"/><path d="M6 7l-1-3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></div>
+          <h3>Kasir + jasa dalam satu layar</h3>
+          <p>Penjualan barang dan jasa — transfer, pulsa, token PLN, bayar tagihan, top up — dicatat di kasir yang sama, lengkap dengan biaya adminnya.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+          <h3>Satu data barang, semua kemasan</h3>
+          <p>Kopi sachet, rentengan, dus, sampai karung terhubung dalam satu data. Jual eceran, stok kemasan besar ikut berkurang dengan benar.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div>
+          <h3>Peringatan siap-siap &amp; wajib belanja</h3>
+          <p>Stok yang mulai menipis ditandai lebih dulu, yang sudah kritis masuk daftar wajib belanja. Tidak ada lagi barang kosong baru ketahuan saat dicari pembeli.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></svg></div>
+          <h3>Keuangan &amp; statistik jelas</h3>
+          <p>Uang masuk, modal, dan keuntungan tercatat rapi. Lihat barang terlaris dan perkembangan penjualan tanpa menghitung ulang dari buku.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9"/><path d="M18.5 15.4c1.6.7 2.7 2.2 3.1 4.6"/></svg></div>
+          <h3>Akun owner &amp; karyawan</h3>
+          <p>Setiap orang masuk dengan akunnya sendiri. Owner memegang kendali penuh; karyawan hanya melihat dan mengubah yang memang tugasnya.</p>
+        </div>
+        <div class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
+          <h3>Struk opsional, siap printer</h3>
+          <p>Setiap transaksi bisa dipilih: cetak struk atau tidak. Kalau toko sudah punya printer struk, aplikasinya disiapkan untuk menyambung.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YANG DIDAPAT -->
+  <section>
+    <div class="wrap incl-grid">
+      <div>
+        <div class="sec-head" style="margin-bottom:18px">
+          <h2>Yang Anda dapatkan</h2>
+          <p>Bukan cuma aplikasinya — server, akun, dan pendampingannya sekalian beres.</p>
+        </div>
+        <ul class="incl-list">
+          <li><span class="tick">✓</span><div><b>Server &amp; database khusus toko Anda</b><span>Data toko tersimpan online dan terpisah dari toko lain, bisa dibuka dari mana saja.</span></div></li>
+          <li><span class="tick">✓</span><div><b>Akun dibuatkan</b><span>Akun owner dan karyawan disiapkan, tinggal pakai.</span></div></li>
+          <li><span class="tick">✓</span><div><b>Bebas request menu &amp; alur toko</b><span>Sampaikan cara toko Anda bekerja, menu dan alurnya menyesuaikan.</span></div></li>
+          <li><span class="tick">✓</span><div><b>2× revisi minor termasuk</b><span>Revisi ke-3 dan seterusnya Rp5 ribu per revisi.</span></div></li>
+          <li><span class="tick">✓</span><div><b>Sinkron antar-HP</b><span>Owner, kasir, dan bagian stok melihat data yang sama secara langsung.</span></div></li>
+          <li><span class="tick">✓</span><div><b>Diajari + garansi bug</b><span>Dipandu cara pakainya, dan kalau ada bug selama masa garansi, diperbaiki gratis.</span></div></li>
+        </ul>
+      </div>
+      <aside class="note-card">
+        <h3>Ketentuan yang perlu diketahui</h3>
+        <ul>
+          <li>DP 50% untuk mulai dibuat, pelunasan setelah aplikasi siap dipakai.</li>
+          <li>Perawatan opsional Rp75 ribu/bulan — boleh diambil, boleh tidak.</li>
+          <li>Request fitur besar di luar paket dihitung terpisah, dibicarakan dulu sebelum dikerjakan.</li>
+          <li>Belum termasuk printer struk, internet toko, dan domain khusus (kalau ingin alamat aplikasi pakai nama toko sendiri).</li>
+        </ul>
+        <div class="price-note">Harga di bawah adalah <b>harga perkenalan untuk 3 toko pertama</b>. Setelah itu berlaku harga normal.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PAKET -->
+  <section id="paket" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Pilih paket sesuai ukuran toko</h2>
+        <p>Semua paket sudah termasuk server &amp; database khusus, akun dibuatkan, bebas request menu &amp; alur toko, dan 2× revisi minor.</p>
+      </div>
+      <div class="price-grid">
+        <article class="plan">
+          <h3>Hemat</h3>
+          <p class="for">Untuk toko kecil yang baru mulai beralih dari buku catatan.</p>
+          <div class="was">Harga normal <s>Rp750 ribu</s></div>
+          <div class="now">Rp500 ribu <small>/ sekali bayar</small></div>
+          <ul>
+            <li><span class="tick">✓</span>Akun owner + kasir</li>
+            <li><span class="tick">✓</span>Kasir barang &amp; jasa</li>
+            <li><span class="tick">✓</span>Input awal 50 barang dibantu</li>
+            <li><span class="tick">✓</span>Sinkron antar-HP</li>
+            <li><span class="tick">✓</span>Garansi bug 14 hari</li>
+          </ul>
+          <button class="btn btn-ghost" type="button" data-pick="Hemat — Rp500 ribu">Pilih Paket Hemat</button>
+        </article>
+
+        <article class="plan hot">
+          <span class="tag">REKOMENDASI</span>
+          <h3>Lengkap</h3>
+          <p class="for">Untuk toko kelontong aktif dengan karyawan dan stok yang beragam.</p>
+          <div class="was">Harga normal <s>Rp1,5 juta</s></div>
+          <div class="now">Rp1 juta <small>/ sekali bayar</small></div>
+          <ul>
+            <li><span class="tick">✓</span>Akun owner + kasir + stok</li>
+            <li><span class="tick">✓</span>Satu data barang: sachet, renteng, dus, karung</li>
+            <li><span class="tick">✓</span>Peringatan stok &amp; daftar belanja</li>
+            <li><span class="tick">✓</span>Keuangan, statistik &amp; struk printer</li>
+            <li><span class="tick">✓</span>Input awal 200 barang dibantu</li>
+            <li><span class="tick">✓</span>Garansi bug 30 hari</li>
+          </ul>
+          <button class="btn btn-orange" type="button" data-pick="Lengkap — Rp1 juta">Pilih Paket Lengkap</button>
+        </article>
+
+        <article class="plan">
+          <h3>Super</h3>
+          <p class="for">Untuk dua jenis usaha yang ingin dikelola dalam satu aplikasi.</p>
+          <div class="was">Harga normal <s>Rp2,5 juta</s></div>
+          <div class="now">Rp1,75 juta <small>/ sekali bayar</small></div>
+          <ul>
+            <li><span class="tick">✓</span>2 jenis usaha dalam 1 aplikasi</li>
+            <li><span class="tick">✓</span>Laporan gabungan &amp; terpisah per usaha</li>
+            <li><span class="tick">✓</span>Semua fitur Paket Lengkap</li>
+            <li><span class="tick">✓</span>Input awal 500 barang dibantu</li>
+            <li><span class="tick">✓</span>Pendampingan 30 hari</li>
+            <li><span class="tick">✓</span>Garansi bug 60 hari</li>
+          </ul>
+          <button class="btn btn-ghost" type="button" data-pick="Super — Rp1,75 juta">Pilih Paket Super</button>
+        </article>
+      </div>
+      <div class="price-foot">
+        <span aria-hidden="true">💬</span>
+        <p><b>Belum yakin paketnya?</b> Ceritakan saja kondisi toko Anda lewat formulir di bawah atau chat langsung — nanti dibantu pilihkan yang paling pas, tanpa wajib membeli.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA KERJA -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Cara memesannya</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Isi formulir kebutuhan</h3>
+          <p>Ceritakan toko, paket yang diminati, dan masalah yang paling sering terjadi. Formulirnya langsung terkirim ke WhatsApp kami.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Diskusi &amp; gambaran aplikasi</h3>
+          <p>Kami buatkan gambaran menu dan alurnya sesuai request Anda, lalu sepakati paket dan total biayanya.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>DP 50%, aplikasi dibuat</h3>
+          <p>Setelah DP masuk, aplikasi, server, dan akun toko Anda disiapkan. Data barang awal dibantu input sesuai paket.</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <h3>Siap pakai, baru pelunasan</h3>
+          <p>Anda diajari cara pakainya sampai bisa. Pelunasan dilakukan setelah aplikasi siap digunakan di toko.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN LAIN -->
+  <section id="layanan" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Layanan lain dari NARAWORKS</h2>
+        <p>Selain aplikasi toko, NARAWORKS by Nara M. juga membantu pekerjaan digital harian usaha Anda.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc">
+          <h3>Admin &amp; Data Entry</h3>
+          <p>Input data, rekap daftar, dan pekerjaan admin berulang yang menyita waktu Anda.</p>
+        </div>
+        <div class="svc">
+          <h3>Desain Canva Sederhana</h3>
+          <p>Feed promosi, banner toko, dan materi jualan yang rapi untuk media sosial.</p>
+        </div>
+        <div class="svc">
+          <h3>Caption &amp; Deskripsi Produk</h3>
+          <p>Tulisan jualan yang enak dibaca untuk katalog, marketplace, dan media sosial.</p>
+        </div>
+        <div class="svc">
+          <h3>Rekap Pembukuan UMKM</h3>
+          <p>Rekap dan pemeriksaan pembukuan usaha kecil supaya catatan keuangan lebih tertib.</p>
+        </div>
+      </div>
+      <p class="svc-cta">Butuh salah satu layanan di atas? <a href="https://wa.me/13658327991?text=Halo%20NARAWORKS%2C%20saya%20mau%20tanya%20soal%20layanan%20lainnya." target="_blank" rel="noopener">Tanya lewat WhatsApp →</a></p>
+    </div>
+  </section>
+
+  <!-- FORMULIR -->
+  <section id="formulir">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Ceritakan kebutuhan toko Anda</h2>
+        <p>Isi singkat saja. Tombol di bawah akan menyusun pesan dan membukanya di WhatsApp — Anda tinggal menekan kirim.</p>
+      </div>
+      <div class="form-grid">
+        <form id="orderForm" novalidate>
+          <div class="two">
+            <div class="field">
+              <label for="f-nama">Nama Anda <span class="req">*</span></label>
+              <input id="f-nama" type="text" autocomplete="name" placeholder="Contoh: Bu Sari">
+            </div>
+            <div class="field">
+              <label for="f-toko">Nama toko <span class="req">*</span></label>
+              <input id="f-toko" type="text" placeholder="Contoh: Toko Berkah">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-jenis">Jenis usaha</label>
+            <input id="f-jenis" type="text" placeholder="Contoh: toko kelontong + jasa transfer &amp; pulsa">
+          </div>
+          <div class="field">
+            <label>Paket yang diminati <span class="req">*</span></label>
+            <div class="pkg-pick" role="radiogroup" aria-label="Pilihan paket">
+              <label><input type="radio" name="paket" value="Hemat — Rp500 ribu"><span><b>Hemat</b><span>Rp500 ribu</span></span></label>
+              <label><input type="radio" name="paket" value="Lengkap — Rp1 juta"><span><b>Lengkap</b><span>Rp1 juta</span></span></label>
+              <label><input type="radio" name="paket" value="Super — Rp1,75 juta"><span><b>Super</b><span>Rp1,75 juta</span></span></label>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="f-pengguna">Jumlah pengguna</label>
+              <input id="f-pengguna" type="text" inputmode="numeric" placeholder="Contoh: 3 orang (owner, kasir, stok)">
+            </div>
+            <div class="field">
+              <label for="f-barang">Perkiraan jumlah barang</label>
+              <input id="f-barang" type="text" inputmode="numeric" placeholder="Contoh: sekitar 300 jenis">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-menu">Menu / jasa yang dibutuhkan</label>
+            <textarea id="f-menu" placeholder="Contoh: kasir, stok renteng &amp; dus, daftar belanja, jasa transfer, pulsa, token PLN"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-masalah">Masalah toko yang paling sering terjadi</label>
+            <textarea id="f-masalah" placeholder="Contoh: stok sering tidak cocok, lupa mencatat jasa, keuangan tercampur"></textarea>
+          </div>
+          <div class="form-err" id="formErr" role="alert"></div>
+        </form>
+
+        <aside class="preview" aria-live="polite">
+          <h3>Pesan yang akan terkirim</h3>
+          <p>Pratinjau pesan WhatsApp Anda — berubah otomatis mengikuti isian formulir.</p>
+          <div class="bubble" id="msgPreview"></div>
+          <button class="btn btn-wa" type="button" id="sendBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Kirim ke WhatsApp NARAWORKS
+          </button>
+          <p class="safe">🔒 Jangan pernah mengirim kata sandi, PIN, atau kode OTP lewat chat. Kami tidak akan memintanya.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Sering ditanyakan</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Apakah aplikasinya bisa dipakai di HP biasa?</summary>
+          <div class="ans">Bisa. Aplikasi dibuka lewat browser HP Android, iPhone, tablet, atau komputer — tidak perlu install dari Play Store. Selama ada internet, data antar-HP tersinkron langsung.</div>
+        </details>
+        <details>
+          <summary>Menu dan alurnya benar-benar bisa request?</summary>
+          <div class="ans">Bisa. Sampaikan cara toko Anda bekerja — jasa apa saja yang dilayani, barang dijual dalam kemasan apa, siapa saja yang memakai — lalu menu dan alurnya disusun mengikuti itu. Request fitur besar di luar paket dihitung terpisah dan dibicarakan dulu.</div>
+        </details>
+        <details>
+          <summary>Bagaimana sistem pembayarannya?</summary>
+          <div class="ans">DP 50% untuk mulai dibuat, pelunasan setelah aplikasi siap dipakai dan Anda sudah diajari cara menggunakannya. Perawatan bulanan Rp75 ribu sifatnya opsional.</div>
+        </details>
+        <details>
+          <summary>Kalau nanti ada yang error bagaimana?</summary>
+          <div class="ans">Setiap paket punya masa garansi bug (14–60 hari tergantung paket). Selama masa garansi, bug diperbaiki gratis. Revisi minor termasuk 2×, revisi ke-3 dan seterusnya Rp5 ribu per revisi.</div>
+        </details>
+        <details>
+          <summary>Apakah harus punya printer struk?</summary>
+          <div class="ans">Tidak harus. Struk bersifat opsional — setiap transaksi bisa dipilih cetak atau tidak. Kalau toko sudah punya printer, aplikasinya disiapkan untuk menyambung. Harga paket belum termasuk printer, internet, dan domain khusus.</div>
+        </details>
+        <details>
+          <summary>Data toko saya aman dan terpisah?</summary>
+          <div class="ans">Setiap toko mendapat server dan database khusus miliknya sendiri, tidak dicampur dengan toko lain. Akun owner dan karyawan dibuatkan terpisah, dan karyawan hanya bisa mengakses sesuai tugasnya.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="wrap">
+      <div class="final">
+        <h2>Masih ragu? Tanya-tanya dulu saja.</h2>
+        <p>Ceritakan kondisi toko Anda, kami bantu gambarkan aplikasi yang cocok dan paket yang paling pas. Konsultasi tidak wajib membeli.</p>
+        <a class="btn btn-wa" href="https://wa.me/13658327991?text=Halo%20NARAWORKS%2C%20saya%20mau%20konsultasi%20dulu%20soal%20aplikasi%20toko." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Chat WhatsApp Sekarang
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <b style="color:var(--ink)">NARAWORKS</b> — Penyedia Jasa Digital, by Nara M.<br>
+      Aplikasi toko · Admin &amp; data entry · Desain Canva · Caption produk · Rekap pembukuan UMKM
+    </div>
+    <a href="https://wa.me/13658327991" target="_blank" rel="noopener">WhatsApp: +1 (365) 832-7991</a>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/13658327991?text=Halo%20NARAWORKS%2C%20saya%20mau%20tanya-tanya%20dulu." target="_blank" rel="noopener" aria-label="Chat WhatsApp NARAWORKS">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  <span>Chat Kami</span>
+</a>
+
+<script>
+(function(){
+  var WA = "13658327991";
+  var ids = ["f-nama","f-toko","f-jenis","f-pengguna","f-barang","f-menu","f-masalah"];
+  var preview = document.getElementById("msgPreview");
+  var err = document.getElementById("formErr");
+
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function paket(){
+    var r = document.querySelector('input[name="paket"]:checked');
+    return r ? r.value : "";
+  }
+  function buildMessage(){
+    var lines = [];
+    lines.push("Halo NARAWORKS, saya mau pesan/konsultasi aplikasi toko.");
+    lines.push("");
+    lines.push("Nama: " + (val("f-nama") || "-"));
+    lines.push("Nama toko: " + (val("f-toko") || "-"));
+    if (val("f-jenis"))    lines.push("Jenis usaha: " + val("f-jenis"));
+    lines.push("Paket diminati: " + (paket() || "-"));
+    if (val("f-pengguna")) lines.push("Jumlah pengguna: " + val("f-pengguna"));
+    if (val("f-barang"))   lines.push("Perkiraan jumlah barang: " + val("f-barang"));
+    if (val("f-menu"))     lines.push("Menu/jasa dibutuhkan: " + val("f-menu"));
+    if (val("f-masalah"))  lines.push("Masalah toko: " + val("f-masalah"));
+    lines.push("");
+    lines.push("Mohon info langkah selanjutnya ya. Terima kasih.");
+    return lines.join("\n");
+  }
+  function refresh(){ preview.textContent = buildMessage(); }
+
+  ids.forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){
+      err.classList.remove("show"); refresh();
+    });
+  });
+  document.querySelectorAll('input[name="paket"]').forEach(function(r){
+    r.addEventListener("change", function(){ err.classList.remove("show"); refresh(); });
+  });
+
+  document.querySelectorAll("[data-pick]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var target = btn.getAttribute("data-pick");
+      document.querySelectorAll('input[name="paket"]').forEach(function(r){
+        r.checked = (r.value === target);
+      });
+      err.classList.remove("show");
+      refresh();
+      document.getElementById("formulir").scrollIntoView({behavior:"smooth"});
+    });
+  });
+
+  document.getElementById("sendBtn").addEventListener("click", function(){
+    var missing = [];
+    if (!val("f-nama")) missing.push("nama Anda");
+    if (!val("f-toko")) missing.push("nama toko");
+    if (!paket())       missing.push("pilihan paket");
+    if (missing.length){
+      err.textContent = "Mohon lengkapi dulu: " + missing.join(", ") + ".";
+      err.classList.add("show");
+      err.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(buildMessage());
+    window.open(url, "_blank", "noopener");
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
